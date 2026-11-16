@@ -104,9 +104,11 @@ change and report that as fact.
 
 ### The test database
 
-A Postgres service (`test-db`) in the **workspace** `docker-compose.yml`, not in
-this repo. Start it from the workspace root on the Windows host; `dev-env` has
-no Docker socket. The suite applies `supabase/schema.sql` itself and truncates
+A Postgres service (`test-db`, container `uq-test-db`), defined outside this
+repo in a local workspace file that git ignores, `.workspace/compose.yml`. It
+joins the workspace network, so `dev-env` reaches it as `test-db:5432`. Start it
+from the Windows host with `.workspace/start-services.ps1`; the workspace
+`start-dev.ps1` no longer starts it. The suite applies `supabase/schema.sql` itself and truncates
 between tests. It never applies `cron.sql` — `pg_cron` does not exist on a stock
 Postgres image, and a scheduled delete has no business running under a test run.
 
