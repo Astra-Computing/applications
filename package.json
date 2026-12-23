@@ -12,7 +12,8 @@
     "test:api": "vitest run --project api",
     "test:all": "vitest run",
     "test:e2e": "playwright test",
-    "typecheck:tests": "tsc -p tsconfig.test.json --noEmit"
+    "typecheck:tests": "tsc -p tsconfig.test.json --noEmit",
+    "gate": "npm run test:unit && npm run typecheck:tests"
   },
   "dependencies": {
     "@types/canvas-confetti": "^1.9.0",
